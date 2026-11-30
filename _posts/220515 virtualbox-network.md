@@ -21,7 +21,7 @@ categories: [小技巧]
 
 一般用于 NAT 模式，把部分端口暴露在宿主机上
 
-![port-forward](/posts/2022/05/15/port-forward.png)
+![port-forward](https://img.willyang.space/blog/posts/2022/05/15/port-forward.png?v=f36108ca)
 
 ## Host-only
 
@@ -50,19 +50,19 @@ enp0s8: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 ```
 
-![host-only-1](/posts/2022/05/15/host-only-1.png)
+![host-only-1](https://img.willyang.space/blog/posts/2022/05/15/host-only-1.png)
 
-![host-only-2](/posts/2022/05/15/host-only-2.png)
+![host-only-2](https://img.willyang.space/blog/posts/2022/05/15/host-only-2.png)
 
-![host-only-3](/posts/2022/05/15/host-only-3.png)
+![host-only-3](https://img.willyang.space/blog/posts/2022/05/15/host-only-3.png)
 
 ## Bridged
 
 桥接模式，这种模式网络功能支持的最好。可以桥接到真实的网卡，但是没网的话就不行了，所以推荐在本地创建一个虚拟网卡
 
-![virtual-net](/posts/2022/05/15/virtual-net.png)
+![virtual-net](https://img.willyang.space/blog/posts/2022/05/15/virtual-net.png)
 
-![config-net](/posts/2022/05/15/config-net.png)
+![config-net](https://img.willyang.space/blog/posts/2022/05/15/config-net.png)
 
 ```
 以太网适配器 VBOX Bridge:
@@ -74,7 +74,7 @@ enp0s8: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
    默认网关. . . . . . . . . . . . . : 0.0.0.0
 ```
 
-![bridge-1](/posts/2022/05/15/bridge-1.png)
+![bridge-1](https://img.willyang.space/blog/posts/2022/05/15/bridge-1.png)
 
 在桥接模式下，桥接到真实网卡时（比如 WIFI 网卡），由于路由器自带 DHCP，虚拟机可以分配到 IP 地址。桥接到虚拟网卡时，由于没有 DHCP 服务器，虚拟机会分配不到到 IP 地址
 
@@ -149,4 +149,4 @@ enp0s8: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 
 需要注意的是规则有匹配顺序，如果配置规则后仍无法访问，可能是被另一条规则给拦住了
 
-![firewall](/posts/2022/05/15/firewall.png)
+![firewall](https://img.willyang.space/blog/posts/2022/05/15/firewall.png)
