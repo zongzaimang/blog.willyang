@@ -1,12 +1,11 @@
 ---
+title: VirtualBox网路配置
+layout: mypost
+categories:
+  - "小技巧"
 url_suffix: 1
 url_history:
   - "/220515-1/"
-  - "/posts/2022/05/15/virtualbox-network.html"
-  - "/220515a/"
-layout: mypost
-title: VirtualBox网路配置
-categories: [小技巧]
 ---
 
 一直以来，我在 VirtualBox 中同时使用 NAT 和 Host-only。NAT 用来访问外网，Host-only 供同一台宿主机上的虚拟机与宿主机、其他虚拟机互通。模拟集群时，这两种网卡可以搭配使用。如果还需要让虚拟机直接接入宿主机所在的物理局域网，可以使用桥接模式。下面记录几种模式的配置和排查过程。
@@ -15,13 +14,13 @@ categories: [小技巧]
 
 [Introduction to Networking Modes](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/networkingdetails.html)
 
-![network](/posts/2022/05/15/network.png)
+![network](https://raw.githubusercontent.com/zongzaimang/blog.willyang/a86670ddb40cd618cab9c65ade0dab466aae0163/posts/2022/05/15/network.png)
 
 ## 端口转发
 
 一般用于 NAT 模式，把部分端口暴露在宿主机上
 
-![port-forward](/posts/2022/05/15/port-forward.png)
+![port-forward](https://raw.githubusercontent.com/zongzaimang/blog.willyang/a86670ddb40cd618cab9c65ade0dab466aae0163/posts/2022/05/15/port-forward.png)
 
 ## Host-only
 
@@ -50,19 +49,19 @@ enp0s8: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 ```
 
-![host-only-1](/posts/2022/05/15/host-only-1.png)
+![host-only-1](https://raw.githubusercontent.com/zongzaimang/blog.willyang/a86670ddb40cd618cab9c65ade0dab466aae0163/posts/2022/05/15/host-only-1.png)
 
-![host-only-2](/posts/2022/05/15/host-only-2.png)
+![host-only-2](https://raw.githubusercontent.com/zongzaimang/blog.willyang/a86670ddb40cd618cab9c65ade0dab466aae0163/posts/2022/05/15/host-only-2.png)
 
-![host-only-3](/posts/2022/05/15/host-only-3.png)
+![host-only-3](https://raw.githubusercontent.com/zongzaimang/blog.willyang/a86670ddb40cd618cab9c65ade0dab466aae0163/posts/2022/05/15/host-only-3.png)
 
 ## Bridged
 
 桥接模式，这种模式网络功能支持的最好。可以桥接到真实的网卡，但是没网的话就不行了，所以推荐在本地创建一个虚拟网卡
 
-![virtual-net](/posts/2022/05/15/virtual-net.png)
+![virtual-net](https://raw.githubusercontent.com/zongzaimang/blog.willyang/a86670ddb40cd618cab9c65ade0dab466aae0163/posts/2022/05/15/virtual-net.png)
 
-![config-net](/posts/2022/05/15/config-net.png)
+![config-net](https://raw.githubusercontent.com/zongzaimang/blog.willyang/a86670ddb40cd618cab9c65ade0dab466aae0163/posts/2022/05/15/config-net.png)
 
 ```
 以太网适配器 VBOX Bridge:
@@ -74,7 +73,7 @@ enp0s8: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
    默认网关. . . . . . . . . . . . . : 0.0.0.0
 ```
 
-![bridge-1](/posts/2022/05/15/bridge-1.png)
+![bridge-1](https://raw.githubusercontent.com/zongzaimang/blog.willyang/a86670ddb40cd618cab9c65ade0dab466aae0163/posts/2022/05/15/bridge-1.png)
 
 在桥接模式下，桥接到真实网卡时（比如 WIFI 网卡），由于路由器自带 DHCP，虚拟机可以分配到 IP 地址。桥接到虚拟网卡时，由于没有 DHCP 服务器，虚拟机会分配不到到 IP 地址
 
@@ -149,4 +148,4 @@ enp0s8: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 
 需要注意的是规则有匹配顺序，如果配置规则后仍无法访问，可能是被另一条规则给拦住了
 
-![firewall](/posts/2022/05/15/firewall.png)
+![firewall](https://raw.githubusercontent.com/zongzaimang/blog.willyang/a86670ddb40cd618cab9c65ade0dab466aae0163/posts/2022/05/15/firewall.png)
