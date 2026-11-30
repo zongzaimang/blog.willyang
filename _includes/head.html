@@ -20,13 +20,13 @@
   <meta property="og:site_name" content="{{ site.title | escape }}" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}" />
-  <meta property="og:image" content="https://img.willyang.space/blog/static/img/wy-logo-512.png" />
+  <meta property="og:image" content="{{ site.domainUrl }}{{ site.baseurl }}/static/img/wy-logo-512.png" />
   <meta name="twitter:card" content="summary" />
   <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ site.baseurl }}/static/xml/rss.xml" />
   <link rel="icon" type="image/svg+xml" href="{{site.baseurl}}/static/img/wy-logo.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="https://img.willyang.space/blog/static/img/wy-logo-32.png" />
-  <link rel="alternate icon" type="image/x-icon" href="https://img.willyang.space/blog/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="https://img.willyang.space/blog/static/img/wy-logo-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="{{site.baseurl}}/static/img/wy-logo-32.png" />
+  <link rel="alternate icon" type="image/x-icon" href="{{site.baseurl}}/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="{{site.baseurl}}/static/img/wy-logo-180.png" />
   <link rel="stylesheet" href="{{site.baseurl}}/static/css/common.css?v={{ '/static/css/common.css' | asset_version }}" />
   <link rel="stylesheet" href="{{site.baseurl}}/static/css/theme-dark.css?v={{ '/static/css/theme-dark.css' | asset_version }}" />
   {%- if page.layout == "mypost" %}
