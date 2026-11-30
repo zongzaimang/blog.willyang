@@ -1,15 +1,13 @@
 ---
+title: Clash Verge 使用教程、配置说明
+layout: mypost
+categories:
+  - "Windows"
+  - "macOS"
+  - "Linux"
 url_suffix: 2
 url_history:
   - "/251110-2/"
-  - "/posts/2025/11/10/Clash-Verge-%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B-%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E.html"
-  - "/251110b/"
-layout: mypost
-title: Clash Verge 使用教程、配置说明
-categories:
-  - Windows
-  - macOS
-  - Linux
 ---
 本文包括Clash Verge 详细使用教程以及配置说明。Clash Verge 是流行的桌面网络代理翻墙客户端，界面简洁，功能强大，使用方便。
 
@@ -36,13 +34,13 @@ PS: Clash Verge 只是客户端，需要配合代理节点一起使用，如果�
 
 如果是自建节点服务器，需要自行编辑配置文件并导入，注意 Clash Verge 支持的协议包括：Shadowsocks(SS)、ShadowsocksR(SSR)、Socks、Snell、V2Ray、Trojan 等。
 
-![Clash Verge 教程 订阅](https://clashverge.net/wp-content/uploads/2024/03/profile-zh.webp)
+![Clash Verge 教程 订阅](https://raw.githubusercontent.com/zongzaimang/blog.willyang/274c883d988fb77c97e06e2a98c10186e33078f9/posts/images/clashverge.net/profile-zh.webp)
 
 ## **选择代理节点**
 
 选择一个代理节点。这取决于代理服务商提供的配置。代理节点通常在 Clash Verge 的 “代理” 页面中列出。
 
-![Clash Verge 教程 分组](https://clashverge.net/wp-content/uploads/2024/03/proxy-zh.webp)
+![Clash Verge 教程 分组](https://raw.githubusercontent.com/zongzaimang/blog.willyang/274c883d988fb77c97e06e2a98c10186e33078f9/posts/images/clashverge.net/proxy-zh.webp)
 
 ## **设置系统代理模式**
 
@@ -56,7 +54,7 @@ PS: Clash Verge 只是客户端，需要配合代理节点一起使用，如果�
 - **规则模式**（Rule）：根据配置文件的规则进行分流，只有需要代理的网站才会经过代理服务器。(推荐)
 - **直连模式**（Direct）：所有请求直接发送到目的地
 
-![Clash Verge 教程 开启代理](https://clashverge.net/wp-content/uploads/2024/03/settings-zh.webp)
+![Clash Verge 教程 开启代理](https://raw.githubusercontent.com/zongzaimang/blog.willyang/274c883d988fb77c97e06e2a98c10186e33078f9/posts/images/clashverge.net/settings-zh.webp)
 
 ## **开始使用**
 

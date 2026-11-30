@@ -1,12 +1,12 @@
 ---
+title: Clash Mi 使用教程（超简单）
+layout: mypost
+categories:
+  - "iOS"
+  - "Clash Mi"
 url_suffix: 1
 url_history:
   - "/260917-1/"
-layout: mypost
-title: Clash Mi 使用教程（超简单）
-categories:
-  - iOS
-  - Clash Mi
 ---
 
 Clash Mi 是一款可在 iOS 上使用的网络代理客户端。本教程介绍如何下载安装 Clash Mi、从剪贴板导入订阅，以及连接和选择节点。

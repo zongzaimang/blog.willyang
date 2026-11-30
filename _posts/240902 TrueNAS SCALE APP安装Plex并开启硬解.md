@@ -1,12 +1,11 @@
 ---
+title: TrueNAS SCALE APP安装Plex并开启硬解
+layout: mypost
+categories:
+  - "TrueNAS"
 url_suffix: 1
 url_history:
   - "/240902-1/"
-  - "/posts/2024/09/02/TrueNAS-SCALE-APP%E5%AE%89%E8%A3%85Plex%E5%B9%B6%E5%BC%80%E5%90%AF%E7%A1%AC%E8%A7%A3.html"
-  - "/240902a/"
-layout: mypost
-title: TrueNAS SCALE APP安装Plex并开启硬解
-categories: [TrueNAS]
 ---
 [哔哩哔哩](https://www.bilibili.com/video/BV1EL41147B4/)
 
@@ -16,12 +15,12 @@ categories: [TrueNAS]
 
 # 安装
 
-[![image.png](https://www.truenasscale.com/usr/uploads/2021/12/4014757305.png "image.png")](https://www.truenasscale.com/usr/uploads/2021/12/4014757305.png)
+[![image.png](https://raw.githubusercontent.com/zongzaimang/blog.willyang/71368a5f3f2a143dc6d2c48ebfd877d32676ee97/posts/images/truenasscale.com/4014757305.png "image.png")](https://raw.githubusercontent.com/zongzaimang/blog.willyang/71368a5f3f2a143dc6d2c48ebfd877d32676ee97/posts/images/truenasscale.com/4014757305.png)
 
 
 我们安装社区的PLEX，点击安装，名字填PLEX
 
-[![image.png](https://www.truenasscale.com/usr/uploads/2021/12/2158455756.png "image.png")](https://www.truenasscale.com/usr/uploads/2021/12/2158455756.png)
+[![image.png](https://raw.githubusercontent.com/zongzaimang/blog.willyang/71368a5f3f2a143dc6d2c48ebfd877d32676ee97/posts/images/truenasscale.com/2158455756.png "image.png")](https://raw.githubusercontent.com/zongzaimang/blog.willyang/71368a5f3f2a143dc6d2c48ebfd877d32676ee97/posts/images/truenasscale.com/2158455756.png)
 
 
 - Advertise IP不要填
@@ -32,15 +31,15 @@ categories: [TrueNAS]
 网络默认点击下一步
 
 上面的储存默认，点击添加  
-[![image.png](https://www.truenasscale.com/usr/uploads/2021/12/3011937056.png "image.png")](https://www.truenasscale.com/usr/uploads/2021/12/3011937056.png)
+[![image.png](https://raw.githubusercontent.com/zongzaimang/blog.willyang/71368a5f3f2a143dc6d2c48ebfd877d32676ee97/posts/images/truenasscale.com/3011937056.png "image.png")](https://raw.githubusercontent.com/zongzaimang/blog.willyang/71368a5f3f2a143dc6d2c48ebfd877d32676ee97/posts/images/truenasscale.com/3011937056.png)
 
-[image.png](https://www.truenasscale.com/usr/uploads/2021/12/3011937056.png)
+[image.png](https://raw.githubusercontent.com/zongzaimang/blog.willyang/71368a5f3f2a143dc6d2c48ebfd877d32676ee97/posts/images/truenasscale.com/3011937056.png)
 
 这里挂载你的影片等路径（数据集要给apps用户权限），点击下一步
 
 ingress根据自己需求，点击下一步，一直到Resources and Devices
 
-[![image.png](https://www.truenasscale.com/usr/uploads/2021/12/2053843068.png "image.png")](https://www.truenasscale.com/usr/uploads/2021/12/2053843068.png)
+[![image.png](https://raw.githubusercontent.com/zongzaimang/blog.willyang/71368a5f3f2a143dc6d2c48ebfd877d32676ee97/posts/images/truenasscale.com/2053843068.png "image.png")](https://raw.githubusercontent.com/zongzaimang/blog.willyang/71368a5f3f2a143dc6d2c48ebfd877d32676ee97/posts/images/truenasscale.com/2053843068.png)
 
 
 这里选择你的显卡**0是关1是开**  
@@ -50,7 +49,7 @@ ingress根据自己需求，点击下一步，一直到Resources and Devices
 
 # 开启硬解
 
-[![image.png](https://www.truenasscale.com/usr/uploads/2021/12/3107153189.png "image.png")](https://www.truenasscale.com/usr/uploads/2021/12/3107153189.png)
+[![image.png](https://raw.githubusercontent.com/zongzaimang/blog.willyang/71368a5f3f2a143dc6d2c48ebfd877d32676ee97/posts/images/truenasscale.com/3107153189.png "image.png")](https://raw.githubusercontent.com/zongzaimang/blog.willyang/71368a5f3f2a143dc6d2c48ebfd877d32676ee97/posts/images/truenasscale.com/3107153189.png)
 
 
 如图勾上可用时使用硬件转码（需开Plex PASS会员）
