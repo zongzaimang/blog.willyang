@@ -35,9 +35,14 @@ blog.addLoadEvent(function () {
       button.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单')
       if (open && event.detail === 0) menu.querySelector('a').focus()
     })
-    menu.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') { closeMenu(); button.focus() }
-    })
+    function closeOnEscape(event) {
+      if (event.key !== 'Escape' || !menu.classList.contains('is-open')) return
+      event.preventDefault()
+      closeMenu()
+      button.focus()
+    }
+    button.addEventListener('keydown', closeOnEscape)
+    menu.addEventListener('keydown', closeOnEscape)
     const mobile = window.matchMedia('(max-width: 959px)')
     mobile.addEventListener('change', function () {
       if (mobile.matches && menu.contains(document.activeElement)) button.focus()

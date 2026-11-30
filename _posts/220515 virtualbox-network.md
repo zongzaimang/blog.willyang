@@ -8,11 +8,11 @@ url_history:
   - "/220515-1/"
 ---
 
-一直以来，VirtualBox 的网络配置的都是 NAT 和 Host-only。平时使用起来没有多大问题，NAT 用来访问外网， Host-only 用来分配一个 IP 用于在宿主机访问虚拟机内容。在模拟搭建集群的时候需要做到虚拟机-虚拟机互通和虚拟机-宿主机互通，这种情况只能使用桥接网络了。在配置的过程中遇到了一些小问题，这里做下记录
+一直以来，我在 VirtualBox 中同时使用 NAT 和 Host-only。NAT 用来访问外网，Host-only 供同一台宿主机上的虚拟机与宿主机、其他虚拟机互通。模拟集群时，这两种网卡可以搭配使用。如果还需要让虚拟机直接接入宿主机所在的物理局域网，可以使用桥接模式。下面记录几种模式的配置和排查过程。
 
 ## 网络通信
 
-[Introduction to Networking Modes](https://www.virtualbox.org/manual/ch06.html)
+[Introduction to Networking Modes](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/networkingdetails.html)
 
 ![network](https://raw.githubusercontent.com/zongzaimang/blog.willyang/a86670ddb40cd618cab9c65ade0dab466aae0163/posts/2022/05/15/network.png)
 
@@ -24,7 +24,7 @@ url_history:
 
 ## Host-only
 
-建立一个虚拟网卡（自带 DHCP），为每个使用的虚拟机分配一个 IP，在主机上可以访问到每个 IP，但是虚拟机却无法访问到主机
+Host-only 会在宿主机创建虚拟网络接口，可用 VirtualBox 的 DHCP 为虚拟机分配地址。连接到同一个 Host-only 网络后，虚拟机可与宿主机双向通信，也可与同一网络中的其他虚拟机通信。若虚拟机无法访问宿主机，请检查两端的地址和子网掩码、宿主机的防火墙入站规则，以及目标服务是否监听宿主机的 Host-only 地址。
 
 比如下图，在主机和虚拟机分配到的 IP 如下
 

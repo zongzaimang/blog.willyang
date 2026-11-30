@@ -13,11 +13,29 @@ resolve = lambda do |url, current|
   File.file?(path) ? path : File.join(path, "index.html")
 end
 html_files = Dir.glob(File.join(root, "**", "*.html"))
-html_files.each do |file|
-  html = File.read(file, encoding: "UTF-8")
-  html.scan(/\s(?:href|src)\s*=\s*["']([^"']+)["']/i).flatten.each do |url|
-    next if url.empty? || url.start_with?("#", "//") || url.match?(/\A[a-z][a-z0-9+.-]*:/i)
-    errors << "Missing resource in #{file.delete_prefix(root)}: #{url}" unless File.file?(resolve.call(url, file))
+html_by_path = html_files.to_h { |file| [file, File.read(file, encoding: "UTF-8")] }
+anchors_by_path = html_by_path.transform_values do |html|
+  html.scan(/<[a-z][\w:-]*\b(?:[^>"']|"[^"]*"|'[^']*')*>/i).flat_map do |tag|
+    ids = tag.scan(/\sid\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+))/i)
+    ids += tag.scan(/\sname\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+))/i) if tag.match?(/\A<a(?:\s|>)/i)
+    ids.map { |values| CGI.unescapeHTML(values.compact.first) }
+  end
+end
+html_by_path.each do |file, html|
+  html.scan(/\s(href|src)\s*=\s*["']([^"']+)["']/i).each do |attribute, url|
+    url = CGI.unescapeHTML(url)
+    next if url.empty? || url.start_with?("//") || url.match?(/\A[a-z][a-z0-9+.-]*:/i)
+
+    address, fragment = url.split("#", 2)
+    target = address.to_s.split("?", 2).first.to_s.empty? ? file : resolve.call(CGI.escapeHTML(address), file)
+    if !File.file?(target)
+      errors << "Missing resource in #{file.delete_prefix(root)}: #{url}"
+    elsif attribute.downcase == "href" && fragment && anchors_by_path.key?(target)
+      id = URI::DEFAULT_PARSER.unescape(fragment.split(":~:", 2).first.to_s)
+      unless id.empty? || id.casecmp?("top") || anchors_by_path.fetch(target).include?(id)
+        errors << "Missing anchor in #{file.delete_prefix(root)}: #{url}"
+      end
+    end
   end
   html.scan(/<img\b(?:[^>"']|"[^"]*"|'[^']*')*>/i).each do |tag|
     src = tag[/\ssrc=["']([^"']+)["']/i, 1].to_s
