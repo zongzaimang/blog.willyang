@@ -133,7 +133,13 @@ blog.addLoadEvent(function () {
     let scheduled = false
     function highlight() {
       let active = 0
-      headings.forEach(function (h, i) { if (h.getBoundingClientRect().top <= 140) active = i })
+      const root = document.scrollingElement
+      const remaining = root.scrollHeight - root.clientHeight - root.scrollTop
+      if (root.scrollTop > 0 && remaining <= 1) {
+        active = headings.length - 1
+      } else {
+        headings.forEach(function (h, i) { if (h.getBoundingClientRect().top <= 140) active = i })
+      }
       links.forEach(function (link, i) {
         if (i === active) link.setAttribute('aria-current', 'location')
         else link.removeAttribute('aria-current')
